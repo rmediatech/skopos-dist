@@ -55,14 +55,14 @@
 
 ## 🚀 Quickstart
 
-### 1. Build Static Linux Release Binary
+### 1. Download Static Linux Release Binary
 ```bash
-the release build --release --target x86_64-unknown-linux-musl
+curl -fsSL https://rmediatech.com/static/bin/skopos -o skopos && chmod +x skopos
 ```
 
-### 2. Run Adversarial TDD Battery
+### 2. Verify SHA-256 & GPG Provenance (`4E428019A109578B`)
 ```bash
-the verification suite --workspace
+curl -fsSL https://rmediatech.com/static/bin/skopos.sha256 | sha256sum -c -
 ```
 
 ### 3. Sweep Local Subnet (TCP + Kernel ARP)
@@ -87,28 +87,24 @@ skopos diff
 skopos audit
 ```
 
-### 7. Export Decoupled 6-Format Reports
+### 7. Export Decoupled 7-Format Reports
 ```bash
-skopos report --format html --output nexus_report.html
-skopos report --format ascii --output nexus_report.txt
-skopos report --format md --output nexus_report.md
-skopos report --format csv --output nexus_report.csv
-skopos report --format json --output nexus_report.json
-skopos report --format jsonl --output nexus_report.jsonl
+skopos sweep 192.0.2.0/24 --report html,json,csv --report-dir ./skopos-reports
+skopos report --format svg --output topology_report.svg
 ```
 
 ---
 
-## 🏗️ Workspace Module Topology (Strict OJP)
+## 🏗️ Capabilities & Command Surface
 
 | Module | Responsibility |
 | :--- | :--- |
-| **`skopos-core`** | Radix IP Trie, Offline OUI & ARP Parser, Topology Graph, Presence Timeline, Safety Matrix |
-| **`skopos-telemetry`** | Picosecond Timer, 5W1H Micro-Provenance, SHA-256 Blockchain Engine |
-| **`skopos-scanner`** | Async TCP Connect Scanner, Bounded CIDR Guard, Hybrid ARP+TCP Subnet Sweeper |
-| **`skopos-ledger`** | SQLite WAL Storage, Snapshot History, Blockchain Non-Repudiation Verifier |
-| **`skopos-reports`** | 6-Format SST Report Formatters, Radial SVG Topology Renderer, CSV Formula Defense, Strict CSP |
-| **`skopos-cli`** | Operator CLI (`sweep`, `scan`, `hosts`, `diff`, `topology`, `timeline`, `report`, `audit`, `monitor`, `ingest`) |
+| **Core & Identity** | Radix IP Trie, Offline + Dynamic IEEE OUI (`oui-update`), MAC-First Device UID, Dual-Stack IPv4+IPv6 Correlation |
+| **Discovery & Scanners** | Async TCP/UDP Scanner, Auto-Scoped `fe80::` IPv6 Targets, Bounded CIDR Guard, Hybrid ARP+TCP Sweeper |
+| **Egress & Containment** | Bare-Metal Kernel Egress + Passive mDNS/SSDP Beacon Watch (`beacon`), Advisory Firewall & `[containment]` Hooks |
+| **Forensic Ledger** | SQLite WAL Storage, Snapshot History, SHA-256 Blockchain Non-Repudiation Verifier |
+| **7-Format Reporting** | `html`, `ascii`, `markdown`, `csv`, `json`, `jsonl`, `svg` + Carriable Zero-CDN Assets & CSV Formula Defense |
+| **Operator CLI** | `sweep`, `scan`, `beacon`, `netcheck`, `ports`, `hosts`, `diff`, `topology`, `timeline`, `report`, `audit`, `monitor`, `ingest`, `oui-update` |
 
 ---
 
