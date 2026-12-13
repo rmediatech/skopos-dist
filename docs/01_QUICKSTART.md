@@ -2,7 +2,7 @@
 
 ## Verify & Install
 
-### Linux (`x86_64` Static Musl)
+### Linux (`x86_64` Static Linux)
 ```bash
 curl -fsSLO https://github.com/rmediatech/skopos-dist/releases/download/v0.5.0/skopos-0.5.0-x86_64-unknown-linux-musl
 curl -fsSLO https://github.com/rmediatech/skopos-dist/releases/download/v0.5.0/SHA256SUMS

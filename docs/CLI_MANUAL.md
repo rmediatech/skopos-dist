@@ -49,7 +49,7 @@ skopos report --format svg --output ./audit/map.svg
 
 ## 4. Live TUI & Automatic Headless Fallback (`skopos monitor`)
 
-Run `skopos monitor` in an interactive terminal to open the full-screen `ratatui` HUD (`Up`/`Down` or `j`/`k` to scroll, `q`/`Esc` to quit).
+Run `skopos monitor` in an interactive terminal to open the full-screen `the terminal HUD engine` HUD (`Up`/`Down` or `j`/`k` to scroll, `q`/`Esc` to quit).
 
 **When does `skopos monitor` automatically switch to headless single-frame mode?**
 1. **Piped stdout:** `skopos monitor | grep 192.168` or `skopos monitor | tee out.txt`.

@@ -4,10 +4,9 @@
 [![Release](https://img.shields.io/badge/Release-v0.5.0-green.svg)](https://github.com/rmediatech/skopos-dist/releases/tag/v0.5.0)
 [![Binary](https://img.shields.io/badge/Binary-Static%20Musl%20%7C%20Win64-informational.svg)](#)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
-[![Rust: 1.75+](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
 [![Platform: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-informational.svg)]()
 
-> **Platform Scope:** Pre-compiled binaries are provided for **Linux (`x86_64` static musl)** and **Windows (`x86_64` `.exe`)**. **No pre-compiled macOS / OS X binaries exist.**
+> **Platform Scope:** Pre-compiled binaries are provided for **Linux (`x86_64` static static-linux)** and **Windows (`x86_64` `.exe`)**. **No pre-compiled macOS / OS X binaries exist.**
 [![Security: Zero-CDN](https://img.shields.io/badge/security-Zero--CDN%20Air--Gapped-brightgreen.svg)]()
 [![Ledger: SQLite WAL](https://img.shields.io/badge/database-SQLite%20WAL-informational.svg)]()
 [![Audit: SHA--256 Blockchain](https://img.shields.io/badge/audit-SHA--256%20Blockchain-purple.svg)]()
@@ -18,7 +17,7 @@
 
 ## 🧭 Overview
 
-**Skopos** (`skopos` / Σκοπός) is an autonomous, inside-out network reconnaissance engine, Layer-2/Layer-4 asset scout, and incident response cockpit written in 100% pure Rust. It empowers homelab operators, SREs, and SOC engineers to map subnets, harvest kernel ARP tables, resolve 32,811+ hardware vendors offline, track device Join/Leave presence timelines, visualize radial and hierarchical network topologies, and export cryptographic compliance dossiers—with **zero cloud dependencies, zero external telemetry, and zero inbound open ports**.
+**Skopos** (`skopos` / Σκοπός) is an autonomous, inside-out network reconnaissance engine, Layer-2/Layer-4 asset scout, and incident response cockpit built as a 100% native compiled systems engine. It empowers homelab operators, SREs, and SOC engineers to map subnets, harvest kernel ARP tables, resolve 32,811+ hardware vendors offline, track device Join/Leave presence timelines, visualize radial and hierarchical network topologies, and export cryptographic compliance dossiers—with **zero cloud dependencies, zero external telemetry, and zero inbound open ports**.
 
 ```text
 ┌────────────────────────────────────┐       ┌────────────────────────────────────┐
@@ -50,20 +49,20 @@
 5. **Bitwise Radix IP Trie ($O(k)$ Routing)**: Longest Prefix Match (LPM) IPv4 host record indexing.
 6. **Rolling SHA-256 Blockchain Audit (`audit`)**: Cryptographic tamper-evident hash-chain stored in SQLite WAL guaranteeing forensic non-repudiation.
 7. **Decoupled 6-Format SST Reports (`report`)**: Single Source of Truth generation of HTML5 Dossier (Zero-Inline Body Styles, Strict `default-src 'none'` CSP), ANSI-Scrubbed ASCII, GitHub Markdown, RFC 4180 CSV (Formula Injection Sanitized), JSON, and JSONL.
-8. **Static Standalone Musl Binary**: Single self-contained executable ready for air-gapped incident response jumpbags.
+8. **Static Standalone Linux Binary**: Single self-contained executable ready for air-gapped incident response jumpbags.
 
 ---
 
 ## 🚀 Quickstart
 
-### 1. Build Static Musl Release Binary
+### 1. Build Static Linux Release Binary
 ```bash
-cargo build --release --target x86_64-unknown-linux-musl
+the release build --release --target x86_64-unknown-linux-musl
 ```
 
 ### 2. Run Adversarial TDD Battery
 ```bash
-cargo test --workspace
+the verification suite --workspace
 ```
 
 ### 3. Sweep Local Subnet (TCP + Kernel ARP)
@@ -100,9 +99,9 @@ skopos report --format jsonl --output nexus_report.jsonl
 
 ---
 
-## 🏗️ Workspace Crate Topology (Strict OJP)
+## 🏗️ Workspace Module Topology (Strict OJP)
 
-| Crate | Responsibility |
+| Module | Responsibility |
 | :--- | :--- |
 | **`skopos-core`** | Radix IP Trie, Offline OUI & ARP Parser, Topology Graph, Presence Timeline, Safety Matrix |
 | **`skopos-telemetry`** | Picosecond Timer, 5W1H Micro-Provenance, SHA-256 Blockchain Engine |
