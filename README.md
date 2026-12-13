@@ -28,7 +28,7 @@
                   ▼                                            ▼
 ┌────────────────────────────────────┐       ┌────────────────────────────────────┐
 │   Join/Leave Presence Timeline     │ ═════ │   ASCII Tree & Radial SVG Radar    │
-│  (Flapping Beacon & Port Deltas)   │       │  (6-Format Zero-CDN SST Reports)   │
+│  (Flapping Beacon & Port Deltas)   │       │  (7-Format Zero-CDN SST Reports)   │
 └─────────────────┬──────────────────┘       └────────────────────────────────────┘
                   │
                   ▼
@@ -48,7 +48,7 @@
 4. **Hierarchical ASCII Tree & Radial SVG Topology Engine (`topology`)**: Renders ANSI-sanitized Unicode tree graphs in the terminal and zero-CDN polar-coordinate radial SVG maps inside HTML5 dashboards.
 5. **Bitwise Radix IP Trie ($O(k)$ Routing)**: Longest Prefix Match (LPM) IPv4 host record indexing.
 6. **Rolling SHA-256 Blockchain Audit (`audit`)**: Cryptographic tamper-evident hash-chain stored in SQLite WAL guaranteeing forensic non-repudiation.
-7. **Decoupled 6-Format SST Reports (`report`)**: Single Source of Truth generation of HTML5 Dossier (Zero-Inline Body Styles, Strict `default-src 'none'` CSP), ANSI-Scrubbed ASCII, GitHub Markdown, RFC 4180 CSV (Formula Injection Sanitized), JSON, and JSONL.
+7. **Decoupled 7-Format SST Reports (`report`)**: Single Source of Truth generation of HTML5 Dossier (Zero-Inline Body Styles, Strict `default-src 'none'` CSP), ANSI-Scrubbed ASCII, GitHub Markdown, RFC 4180 CSV (Formula Injection Sanitized), JSON, JSONL, and Radial SVG.
 8. **Static Standalone Linux Binary**: Single self-contained executable ready for air-gapped incident response jumpbags.
 
 ---
@@ -111,9 +111,9 @@ skopos report --format svg --output topology_report.svg
 ## 📚 Documentation & Provenance
 
 - [🏛️ Engineer-to-Engineer Changelog (`CHANGELOG.md`)](CHANGELOG.md)
-- [📖 Operator Guide (`NEXUS-DOC-OP-01`)](docs/OPERATOR_GUIDE.md)
-- [📦 Installation & Uninstallation Guide (`NEXUS-DOC-INST-01`)](docs/INSTALLATION_AND_UNINSTALLATION.md)
-- [🛡️ Architecture & Security Manual (`NEXUS-DOC-ARCH-01`)](docs/ARCHITECTURE_AND_SECURITY.md)
+- [🚀 Quickstart Guide (`01_QUICKSTART.md`)](docs/01_QUICKSTART.md)
+- [📖 CLI Manual (`CLI_MANUAL.md`)](docs/CLI_MANUAL.md)
+- [🛡️ Architecture Overview (`02_ARCHITECTURE.md`)](docs/02_ARCHITECTURE.md)
 
 ## 🛡️ License
 
