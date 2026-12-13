@@ -43,7 +43,7 @@
 ## ✨ Key Capabilities (`v0.2.0`)
 
 1. **Hybrid TCP + Kernel ARP Neighbor Discovery**: High-concurrency async TCP connect sweep combined with live `/proc/net/arp` Layer-2 MAC harvesting—unmasking silent, firewalled hosts on the local broadcast domain without requiring `libpcap` or external C libraries.
-2. **Offline IEEE OUI & Randomized MAC Intelligence**: Instant zero-cloud vendor lookup across 70+ enterprise, homelab, virtualization, and IoT prefixes (Ubiquiti, Proxmox, QEMU/KVM, VMware, Cisco, MikroTik, Buffalo LinkStation NAS, Synology, Espressif, Blink/Amazon, Raspberry Pi) plus IEEE 802.3 U/L bit detection for randomized mobile privacy MACs.
+2. **Offline IEEE OUI & Randomized MAC Intelligence**: Instant zero-cloud vendor lookup across 70+ enterprise, homelab, virtualization, and IoT prefixes (Ubiquiti, Proxmox, QEMU/KVM, VMware, Cisco, MikroTik, Enterprise NAS, Synology, Espressif, Smart Cameras/IoT, Raspberry Pi) plus IEEE 802.3 U/L bit detection for randomized mobile privacy MACs.
 3. **Chronological Join/Leave Presence Timeline (`timeline`)**: Reconstructs full historical device arrival (`Joined`), departure (`Left`), port delta (`PortOpened`/`PortClosed`), and posture transition sequences across snapshots, automatically flagging intermittent/flapping C2 beacons.
 4. **Hierarchical ASCII Tree & Radial SVG Topology Engine (`topology`)**: Renders ANSI-sanitized Unicode tree graphs in the terminal and zero-CDN polar-coordinate radial SVG maps inside HTML5 dashboards.
 5. **Bitwise Radix IP Trie ($O(k)$ Routing)**: Longest Prefix Match (LPM) IPv4 host record indexing.

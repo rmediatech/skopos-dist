@@ -25,7 +25,7 @@ All notable architectural, cryptographic, and protocol changes to `skopos` are d
 - Added `skopos netcheck` for non-privileged local IP, CIDR auto-detection, and gateway reachability diagnostics.
 - Added `--passive` (kernel ARP inspection) and `--fast` (73-port preset) flags to `sweep` and `scan`.
 - Fixed `PortScanner` read-first banner grabbing (50ms window before HTTP `HEAD` probe) so SSH, FTP, and SMTP banners are captured accurately without stalling.
-- Verified live across `citadel-alpine` (static-linux), `citadel-kali`, and `citadel-win1` (Windows Server 2022 `.exe`), including `/8` allocation-bomb and malformed CIDR rejection.
+- Verified live across static Linux (`x86_64`), Debian/Rolling Linux, and Windows Server 2022 (Windows Server 2022 `.exe`), including `/8` allocation-bomb and malformed CIDR rejection.
 
 ---
 
@@ -36,7 +36,7 @@ All notable architectural, cryptographic, and protocol changes to `skopos` are d
 - **Architectural & Mathematical Resolution**:
   - Engineered `OuiDatabase::parse_proc_net_arp` and `read_system_arp_cache` in `internal core module` to harvest the kernel neighbor cache (`/proc/net/arp`) immediately following active TCP socket connect bursts, filtering out incomplete (`Flags == 0x0`), zeroed (`00:00:00:00:00:00`), and broadcast (`ff:ff:ff:ff:ff:ff`) records.
   - Added IEEE 802.3 first-octet bit-flag classification (`MacClassification::GlobalUnicast`, `LocallyAdministeredUnicast` where `(octet[0] & 0x02) != 0`, and `MulticastOrBroadcast` where `(octet[0] & 0x01) != 0`), enabling automatic detection of iOS/Android randomized privacy MACs.
-  - Expanded the zero-cloud offline OUI database to 70+ prefixes covering Proxmox, QEMU/KVM, VMware, Docker, Ubiquiti, MikroTik, Cisco, Buffalo LinkStation NAS, Synology, Espressif, Blink/Amazon, Raspberry Pi, and Supermicro.
+  - Expanded the zero-cloud offline OUI database to 70+ prefixes covering Proxmox, QEMU/KVM, VMware, Docker, Ubiquiti, MikroTik, Cisco, Enterprise NAS, Synology, Espressif, Smart Cameras/IoT, Raspberry Pi, and Supermicro.
   - Added a hard CIDR boundary ceiling (`MAX_SWEEP_HOSTS = 4096`, rejecting prefixes broader than `/20` IPv4 or `/116` IPv6) in `SubnetSweeper::execute_sweep` to neutralize memory/socket exhaustion bombs.
 - **Empirical Verification**: Verified in `internal adversarial test suite` (`test_adversarial_proc_net_arp_poisoning_and_classification`) and `internal adversarial test suite` (`test_attack_oversized_cidr_allocation_bomb_rejected`).
 
