@@ -4,6 +4,19 @@ All notable architectural, cryptographic, and protocol changes to `skopos` are d
 
 ---
 
+## [0.5.0] — 2026-12-13
+
+### 1. `[Core/Targets]` Flexible Multi-Target & Port-Spec Engine (`skopos-core/src/targets.rs`)
+- Added `parse_port_spec` supporting random order, backwards ranges (e.g. `85-80` normalized to `80..=85`), duplicates, and mixed singles + ranges, with `MAX_PORTS_PER_SPEC = 4096` ceiling and `0`/malformed rejection.
+- Added `parse_target_hosts` supporting mixed CIDRs and independent IPs (positional or comma-separated) plus `--exclude` IP/CIDR filtering and `MAX_SWEEP_HOSTS = 4096` allocation-bomb protection.
+
+### 2. `[Protocol/Fingerprinting]` TLS, HTTP, WinRM & UDP Fast-Probe (`skopos-scanner`)
+- Added zero-dep TLS 1.2 `ClientHello` certificate CN peek (`tcp.rs`), HTTP `Server:`/`<title>` extraction with ANSI sanitization, Redis `PING` probe, and `WinRM-HTTP`/`WinRM-HTTPS`/`RDP`/`SMB`/`WireGuard` service signatures (`fingerprint.rs`).
+- Added zero-raw-socket UDP fast-probe (`--udp`) for `53` (DNS), `123` (NTP), `161` (SNMP), and `5353` (mDNS).
+- Added Windows `arp -a` neighbor harvesting (`OuiDatabase::parse_windows_arp_a`) and zero-dep RFC 1035 reverse PTR + `/etc/hosts` hostname resolution (`dns.rs`).
+
+---
+
 ## [0.4.0] — 2026-12-13
 
 ### 1. `[Consolidation]` Unified Sovereign Network Scanner (`skopos` / Σκοπός)

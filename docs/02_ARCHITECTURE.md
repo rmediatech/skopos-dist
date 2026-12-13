@@ -1,4 +1,4 @@
-# Skopos (`skopos` / Σκοπός) — Architecture (`v0.4.0`)
+# Skopos (`skopos` / Σκοπός) — Architecture (`v0.5.0`)
 
 - **Zero-Cloud Custody**: 100% offline execution, SQLite WAL state (`skopos_ledger.db`), and embedded 32,811-prefix IEEE OUI hardware vendor table.
 - **Bounded Sweep Safety**: Enforces `MAX_SWEEP_HOSTS = 4096` to reject `/8` or `/16` memory/socket exhaustion sweeps before allocation.
