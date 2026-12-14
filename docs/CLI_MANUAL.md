@@ -27,8 +27,9 @@ Simple enough for a quick check on your home Wi-Fi, sharp enough for a 3 AM netw
   # Check if port 16379 is Redis or HTTP
   skopos sweep 192.168.1.10 -p 16379 --probes redis,http
   ```
-- **Available `--probes`:** `tls`, `http`, `redis`, `socks5`, `postgres`.
-- **UDP (`--udp`):** Probes `53, 123, 161, 5353` plus any custom ports passed via `-p`.
+- **Available TCP `--probes` (18):** `tls`, `http`, `redis`, `socks5`, `postgres`, `smtp`, `ftp`, `imap`, `pop3`, `rtsp`, `mqtt`, `memcached`, `mongodb`, `smb`, `rdp`, `ldap`, `vnc`, `ssh`.
+- **Available UDP `--udp-probes` (14 + `all`):** `dns`, `ntp`, `snmp`, `ssdp`, `netbios`, `tftp`, `sip`, `stun`, `coap`, `ike`, `rpcbind`, `wsd`, `memcached`, `natpmp`, or `all` ("first stick wins").
+- **UDP (`--udp` / `--udp-ports`):** Fast preset probes `53, 123, 161, 5353` plus any custom ports passed via `--udp-ports`.
 
 ---
 
@@ -49,7 +50,7 @@ skopos report --format svg --output ./audit/map.svg
 
 ## 4. Live TUI & Automatic Headless Fallback (`skopos monitor`)
 
-Run `skopos monitor` in an interactive terminal to open the full-screen `the terminal HUD engine` HUD (`Up`/`Down` or `j`/`k` to scroll, `q`/`Esc` to quit).
+Run `skopos monitor` in an interactive terminal to open the full-screen TUI (`Up`/`Down` or `j`/`k` to scroll, `q`/`Esc` to quit).
 
 **When does `skopos monitor` automatically switch to headless single-frame mode?**
 1. **Piped stdout:** `skopos monitor | grep 192.168` or `skopos monitor | tee out.txt`.
