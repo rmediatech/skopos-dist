@@ -4,6 +4,11 @@ All notable architectural, cryptographic, and protocol changes to `skopos` are d
 
 ---
 
+
+## [0.5.1] - 2026-12-17
+
+- **Sovereign PAL Integration:** Replaced OS shell-outs and /proc reads with zero-libc sovereign-pal kernel ABI; dual-signed musl Linux & Windows x86_64 binaries.
+
 ## [0.5.0] — 2026-12-13
 
 ### 1. `[Core/Targets]` Flexible Multi-Target & Port-Spec Engine (`skopos-core/src/targets.rs`)

@@ -1,7 +1,7 @@
-# 📡 Skopos (`skopos` / Σκοπός) — v0.5.0
+# 📡 Skopos (`skopos` / Σκοπός) — v0.5.1
 ### *Sovereign Air-Gapped Network Recon, Presence Timeline & Topology Radar*
 
-[![Release](https://img.shields.io/badge/Release-v0.5.0-green.svg)](https://github.com/rmediatech/skopos-dist/releases/tag/v0.5.0)
+[![Release](https://img.shields.io/badge/Release-v0.5.1-green.svg)](https://github.com/rmediatech/skopos-dist/releases/tag/v0.5.1)
 [![Binary](https://img.shields.io/badge/Binary-Static%20Musl%20%7C%20Win64-informational.svg)](#)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
 [![Platform: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-informational.svg)]()
